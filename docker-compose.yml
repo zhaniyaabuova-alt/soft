@@ -1,0 +1,27 @@
+services:
+db:
+image: postgres:15
+container_name: endtermm_db
+environment:
+POSTGRES_USER: postgres
+POSTGRES_PASSWORD: kimte301295
+POSTGRES_DB: endtermm_db
+ports:
+  - "5432:5432"
+volumes:
+  - db_data:/var/lib/postgresql/data
+
+app:
+build: .
+container_name: endtermm_app
+ports:
+  - "8080:8080"
+environment:
+SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/endtermm_db
+SPRING_DATASOURCE_USERNAME: postgres
+SPRING_DATASOURCE_PASSWORD: kimte301295
+depends_on:
+  - db
+
+volumes:
+db_data:
